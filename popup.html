@@ -167,7 +167,7 @@
     .table-container {
       border: 1px solid #dadce0;
       border-radius: 4px;
-      max-height: 300px;
+      max-height: 200px;
       overflow-y: auto;
       display: none;
     }
@@ -188,21 +188,31 @@
       border-bottom: 2px solid #dadce0;
       position: sticky;
       top: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
     }
+    
+    table.cookie-table th:first-child {
+      max-width: 40px;
+    }
+    
+    /* 表格单元格样式 - 超出省略和悬浮气泡功能 */
     table.cookie-table td {
       padding: 8px;
       border-bottom: 1px solid #e0e0e0;
-      word-break: break-all;
-    }
-    table.cookie-table tr:hover {
-      background-color: #f8f9fa;
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
     }
     .truncate {
       max-width: 150px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      cursor: help;
     }
   </style>
 </head>
@@ -238,6 +248,7 @@
       <table id="cookies-table" class="cookie-table">
         <thead>
           <tr>
+            <th><input type="checkbox" id="select-all-cookies" title="全选/取消全选" /></th>
             <th>名称</th>
             <th>值</th>
             <th>域名</th>
